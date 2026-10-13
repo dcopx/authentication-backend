@@ -1,8 +1,8 @@
 package com.uecesar.auth.handler;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.cfg.DateTimeFeature;
+import tools.jackson.databind.json.JsonMapper;
 import com.uecesar.auth.dto.ApiResponse;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,9 +33,9 @@ public class AuthAccessDeniedHandler implements AccessDeniedHandler {
         if (mapper != null) {
             this.mapper = mapper;
         } else {
-            this.mapper = new ObjectMapper();
-            this.mapper.registerModule(new JavaTimeModule());
-            this.mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+            this.mapper = JsonMapper.builder()
+                    .disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
+                    .build();
         }
     }
 

@@ -1,6 +1,8 @@
 package com.uecesar.auth.filter;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.cfg.DateTimeFeature;
+import tools.jackson.databind.json.JsonMapper;
 import com.uecesar.auth.config.properties.RateLimitProperties;
 import com.uecesar.auth.dto.ApiResponse;
 import io.github.bucket4j.Bandwidth;
@@ -34,12 +36,18 @@ public class RateLimitingFilter extends OncePerRequestFilter {
     private final Map<String, Bucket> bucketCache = new ConcurrentHashMap<>();
 
     public RateLimitingFilter(RateLimitProperties properties) {
-        this(properties, new ObjectMapper());
+        this(properties, createDefaultMapper());
     }
 
     public RateLimitingFilter(RateLimitProperties properties, ObjectMapper mapper) {
         this.properties = properties;
-        this.mapper = mapper != null ? mapper : new ObjectMapper();
+        this.mapper = mapper != null ? mapper : createDefaultMapper();
+    }
+
+    private static ObjectMapper createDefaultMapper() {
+        return JsonMapper.builder()
+                .disable(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
+                .build();
     }
 
     @Override

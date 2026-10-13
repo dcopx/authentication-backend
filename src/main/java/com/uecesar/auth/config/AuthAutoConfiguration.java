@@ -19,7 +19,7 @@ import com.uecesar.auth.service.AuthService;
 import com.uecesar.auth.service.AuthUserDetailsService;
 import com.uecesar.auth.service.RefreshTokenService;
 import com.uecesar.auth.util.SecurityAuditorAware;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
@@ -28,7 +28,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration;
+import org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -56,7 +56,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
  * soporte de lista negra (Redis o Memoria) y controladores REST.</p>
  */
 @Slf4j
-@AutoConfiguration(before = JpaRepositoriesAutoConfiguration.class)
+@AutoConfiguration(before = DataJpaRepositoriesAutoConfiguration.class)
 @AutoConfigurationPackage(basePackages = "com.uecesar.auth")
 @EnableConfigurationProperties(AuthProperties.class)
 @EnableWebSecurity
