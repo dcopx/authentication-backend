@@ -52,49 +52,49 @@
     {
       "name": "auth.jwt.expiration-ms",
       "type": "java.lang.Long",
-      "description": "Tiempo de expiración del token de acceso (en milisegundos). Por defecto: 1 hora (3,600,000 ms). También soporta la propiedad legacy 'jwt.expiration.ms'.",
+      "description": "Tiempo de expiración del token de acceso (en milisegundos). <p>Sobreescribible vía {@code auth.jwt.expiration-ms} o {@code jwt.expiration.ms}.<\/p> Por defecto: 1 hora (3,600,000 ms).",
       "sourceType": "com.uecesar.auth.config.properties.JwtProperties"
     },
     {
       "name": "auth.jwt.issuer",
       "type": "java.lang.String",
-      "description": "Emisor del token (Issuer claim). Por defecto: {@code \"auth-starter\"}.",
+      "description": "Emisor del token (claim {@code iss}). <p>Sobreescribible vía {@code auth.jwt.issuer}.<\/p> Por defecto: {@code \"auth-starter\"}.",
       "sourceType": "com.uecesar.auth.config.properties.JwtProperties"
     },
     {
       "name": "auth.jwt.refresh-expiration-ms",
       "type": "java.lang.Long",
-      "description": "Tiempo de expiración del refresh token (en milisegundos). Por defecto: 7 días (604,800,000 ms). También soporta la propiedad legacy 'jwt.refresh.expiration.ms'.",
+      "description": "Tiempo de expiración del refresh token (en milisegundos). <p>Sobreescribible vía {@code auth.jwt.refresh-expiration-ms} o {@code jwt.refresh.expiration.ms}.<\/p> Por defecto: 7 días (604,800,000 ms).",
       "sourceType": "com.uecesar.auth.config.properties.JwtProperties"
     },
     {
       "name": "auth.jwt.secret",
       "type": "java.lang.String",
-      "description": "Clave secreta para la firma HMAC512. En producción o entornos con Vault, mapear a ${jwt.secret}. También soporta la propiedad legacy 'jwt.secret' automáticamente.",
+      "description": "Clave secreta para la firma HMAC512. <p>Sobreescribible vía:<\/p> <ul> <li>{@code auth.jwt.secret} (estándar del starter)<\/li> <li>{@code jwt.secret} (retrocompatibilidad directa con Vault y boleto-backend)<\/li> <li>Variable de entorno: {@code AUTH_JWT_SECRET}<\/li> <\/ul>",
       "sourceType": "com.uecesar.auth.config.properties.JwtProperties"
     },
     {
       "name": "auth.rate-limit.capacity",
       "type": "java.lang.Long",
-      "description": "Número máximo de peticiones permitidas en la ventana de tiempo por dirección IP. Por defecto: 5 peticiones.",
+      "description": "Número máximo de peticiones permitidas en la ventana de tiempo por dirección IP. <p>Propiedad externa: {@code auth.rate-limit.capacity}<\/p> Por defecto: 5 peticiones.",
       "sourceType": "com.uecesar.auth.config.properties.RateLimitProperties"
     },
     {
       "name": "auth.rate-limit.duration-minutes",
       "type": "java.lang.Long",
-      "description": "Duración en minutos de la ventana para recargar el cupo de peticiones. Por defecto: 15 minutos.",
+      "description": "Duración en minutos de la ventana para recargar el cupo de peticiones. <p>Propiedad externa: {@code auth.rate-limit.duration-minutes}<\/p> Por defecto: 15 minutos.",
       "sourceType": "com.uecesar.auth.config.properties.RateLimitProperties"
     },
     {
       "name": "auth.rate-limit.enabled",
       "type": "java.lang.Boolean",
-      "description": "Activa o desactiva la protección por Rate Limiting. Por defecto: {@code true}.",
+      "description": "Activa o desactiva la protección por Rate Limiting. <p>Propiedad externa: {@code auth.rate-limit.enabled}<\/p> Por defecto: {@code true}.",
       "sourceType": "com.uecesar.auth.config.properties.RateLimitProperties"
     },
     {
       "name": "auth.rate-limit.path",
       "type": "java.lang.String",
-      "description": "Patrón de ruta HTTP a proteger con Rate Limiting. Por defecto: {@code \"\/api\/v1\/auth\/login\"}.",
+      "description": "Patrón de ruta HTTP a proteger con Rate Limiting. <p>Propiedad externa: {@code auth.rate-limit.path}<\/p> Por defecto: {@code \"\/api\/v1\/auth\/login\"}.",
       "sourceType": "com.uecesar.auth.config.properties.RateLimitProperties"
     }
   ],
