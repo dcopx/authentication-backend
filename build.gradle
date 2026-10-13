@@ -1,0 +1,100 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'org.springframework.boot' version '3.3.4' apply false
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.uecesar'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+    withJavadocJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:3.3.4"
+    }
+}
+
+dependencies {
+    // Spring Boot Core & Web
+    api 'org.springframework.boot:spring-boot-starter-web'
+    api 'org.springframework.boot:spring-boot-starter-security'
+    api 'org.springframework.boot:spring-boot-starter-validation'
+    api 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // JWT (Auth0)
+    api 'com.auth0:java-jwt:4.5.2'
+
+    // Rate Limiting (Bucket4j)
+    api 'com.bucket4j:bucket4j-core:8.10.1'
+
+    // Redis es opcional (compileOnly para que proyectos sin Redis no descarguen ni requieran Redis)
+    compileOnly 'org.springframework.boot:spring-boot-starter-data-redis'
+
+    // Lombok y procesador de configuración de Spring Boot
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testRuntimeOnly 'com.h2database:h2'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+javadoc {
+    if (JavaVersion.current().isJava9Compatible()) {
+        options.addBooleanOption('html5', true)
+    }
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Publicación en repositorio Maven (local de máquina y carpeta portable)
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            groupId = 'com.uecesar'
+            artifactId = 'auth-spring-boot-starter'
+            version = '1.0.0'
+        }
+    }
+    repositories {
+        maven {
+            name = 'LocalFolder'
+            url = layout.buildDirectory.dir("repo")
+        }
+    }
+}
+
+// Tarea para empaquetar el repositorio Maven local en un archivo ZIP distribuible
+tasks.register('packageRepoZip', Zip) {
+    description = 'Empaqueta el repositorio Maven local con el JAR, POM, fuentes y javadocs en un archivo ZIP distribuible'
+    group = 'distribution'
+    dependsOn 'publishMavenJavaPublicationToLocalFolderRepository'
+
+    from layout.buildDirectory.dir("repo")
+    archiveBaseName = 'auth-spring-boot-starter'
+    archiveVersion = '1.0.0'
+    archiveClassifier = 'repo'
+    destinationDirectory = layout.buildDirectory.dir("dist")
+}

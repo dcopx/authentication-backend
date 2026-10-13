@@ -1,0 +1,102 @@
+{
+  "groups": [
+    {
+      "name": "auth",
+      "type": "com.uecesar.auth.config.properties.AuthProperties",
+      "sourceType": "com.uecesar.auth.config.properties.AuthProperties"
+    },
+    {
+      "name": "auth.blacklist",
+      "type": "com.uecesar.auth.config.properties.BlacklistProperties",
+      "sourceType": "com.uecesar.auth.config.properties.AuthProperties",
+      "sourceMethod": "public com.uecesar.auth.config.properties.BlacklistProperties getBlacklist() "
+    },
+    {
+      "name": "auth.jwt",
+      "type": "com.uecesar.auth.config.properties.JwtProperties",
+      "sourceType": "com.uecesar.auth.config.properties.AuthProperties",
+      "sourceMethod": "public com.uecesar.auth.config.properties.JwtProperties getJwt() "
+    },
+    {
+      "name": "auth.rate-limit",
+      "type": "com.uecesar.auth.config.properties.RateLimitProperties",
+      "sourceType": "com.uecesar.auth.config.properties.AuthProperties",
+      "sourceMethod": "public com.uecesar.auth.config.properties.RateLimitProperties getRateLimit() "
+    }
+  ],
+  "properties": [
+    {
+      "name": "auth.blacklist.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Activa o desactiva la validación de tokens revocados (blacklist).",
+      "sourceType": "com.uecesar.auth.config.properties.BlacklistProperties"
+    },
+    {
+      "name": "auth.blacklist.prefix",
+      "type": "java.lang.String",
+      "description": "Prefijo para las claves almacenadas en Redis o Memoria. Por defecto: {@code \"jwt:blacklist:\"}.",
+      "sourceType": "com.uecesar.auth.config.properties.BlacklistProperties"
+    },
+    {
+      "name": "auth.blacklist.type",
+      "type": "com.uecesar.auth.config.properties.BlacklistProperties$StorageType",
+      "description": "Tipo de almacenamiento para la blacklist: <ul> <li>{@link StorageType#AUTO}: Detección automática. Si existe un bean de Redis en la aplicación, utiliza Redis; si no, utiliza almacenamiento local en memoria con TTL.<\/li> <li>{@link StorageType#IN_MEMORY}: Fuerza el almacenamiento en memoria local (ConcurrentHashMap).<\/li> <li>{@link StorageType#REDIS}: Fuerza el almacenamiento en Redis (requiere conexión activa a Redis).<\/li> <li>{@link StorageType#NONE}: Desactiva la lista negra por completo.<\/li> <\/ul>",
+      "sourceType": "com.uecesar.auth.config.properties.BlacklistProperties"
+    },
+    {
+      "name": "auth.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Habilita o deshabilita la auto-configuración del módulo de autenticación. Por defecto: {@code true}.",
+      "sourceType": "com.uecesar.auth.config.properties.AuthProperties"
+    },
+    {
+      "name": "auth.jwt.expiration-ms",
+      "type": "java.lang.Long",
+      "description": "Tiempo de expiración del token de acceso (en milisegundos). Por defecto: 1 hora (3,600,000 ms). También soporta la propiedad legacy 'jwt.expiration.ms'.",
+      "sourceType": "com.uecesar.auth.config.properties.JwtProperties"
+    },
+    {
+      "name": "auth.jwt.issuer",
+      "type": "java.lang.String",
+      "description": "Emisor del token (Issuer claim). Por defecto: {@code \"auth-starter\"}.",
+      "sourceType": "com.uecesar.auth.config.properties.JwtProperties"
+    },
+    {
+      "name": "auth.jwt.refresh-expiration-ms",
+      "type": "java.lang.Long",
+      "description": "Tiempo de expiración del refresh token (en milisegundos). Por defecto: 7 días (604,800,000 ms). También soporta la propiedad legacy 'jwt.refresh.expiration.ms'.",
+      "sourceType": "com.uecesar.auth.config.properties.JwtProperties"
+    },
+    {
+      "name": "auth.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Clave secreta para la firma HMAC512. En producción o entornos con Vault, mapear a ${jwt.secret}. También soporta la propiedad legacy 'jwt.secret' automáticamente.",
+      "sourceType": "com.uecesar.auth.config.properties.JwtProperties"
+    },
+    {
+      "name": "auth.rate-limit.capacity",
+      "type": "java.lang.Long",
+      "description": "Número máximo de peticiones permitidas en la ventana de tiempo por dirección IP. Por defecto: 5 peticiones.",
+      "sourceType": "com.uecesar.auth.config.properties.RateLimitProperties"
+    },
+    {
+      "name": "auth.rate-limit.duration-minutes",
+      "type": "java.lang.Long",
+      "description": "Duración en minutos de la ventana para recargar el cupo de peticiones. Por defecto: 15 minutos.",
+      "sourceType": "com.uecesar.auth.config.properties.RateLimitProperties"
+    },
+    {
+      "name": "auth.rate-limit.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Activa o desactiva la protección por Rate Limiting. Por defecto: {@code true}.",
+      "sourceType": "com.uecesar.auth.config.properties.RateLimitProperties"
+    },
+    {
+      "name": "auth.rate-limit.path",
+      "type": "java.lang.String",
+      "description": "Patrón de ruta HTTP a proteger con Rate Limiting. Por defecto: {@code \"\/api\/v1\/auth\/login\"}.",
+      "sourceType": "com.uecesar.auth.config.properties.RateLimitProperties"
+    }
+  ],
+  "hints": []
+}
