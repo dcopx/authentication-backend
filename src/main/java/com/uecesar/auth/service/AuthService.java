@@ -152,7 +152,7 @@ public class AuthService {
                 .username(user.getUsername())
                 .email(user.getEmail())
                 .fullName(user.getNombreCompleto())
-                .isActive(user.getEstaActivo())
+                .isActive(user.getHabilitado())
                 .build();
     }
 }

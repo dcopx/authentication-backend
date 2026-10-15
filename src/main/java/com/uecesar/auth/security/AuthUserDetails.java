@@ -49,7 +49,7 @@ public class AuthUserDetails implements UserDetails {
                 user.getEmail(),
                 user.getNombreCompleto(),
                 user.getPasswordHash(),
-                Boolean.TRUE.equals(user.getEstaActivo())
+                Boolean.TRUE.equals(user.getHabilitado())
         );
     }
 

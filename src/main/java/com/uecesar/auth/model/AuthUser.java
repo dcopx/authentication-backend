@@ -34,9 +34,9 @@ public class AuthUser {
     @Column(name = "nombre_completo", length = 200)
     private String nombreCompleto;
 
-    @Column(name = "esta_activo", nullable = false)
+    @Column(name = "habilitado", nullable = false)
     @Builder.Default
-    private Boolean estaActivo = true;
+    private Boolean habilitado = true;
 
     @Column(name = "fecha_creacion", nullable = false)
     private LocalDateTime fechaCreacion;
@@ -49,13 +49,19 @@ public class AuthUser {
         if (fechaCreacion == null) {
             fechaCreacion = LocalDateTime.now();
         }
-        if (estaActivo == null) {
-            estaActivo = true;
+        if (habilitado == null) {
+            habilitado = true;
         }
     }
 
     @PreUpdate
     protected void onUpdate() {
         fechaModificacion = LocalDateTime.now();
+    }
+
+    public static class AuthUserBuilder {
+        public AuthUserBuilder estaActivo(Boolean estaActivo) {
+            return this.habilitado(estaActivo);
+        }
     }
 }
